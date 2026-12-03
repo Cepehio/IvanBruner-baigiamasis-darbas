@@ -2,7 +2,8 @@
 
 Kineziterapijos klinikos registracijos ir vizitų valdymo baigiamojo darbo projektas. Pacientas rezervuoja vizitą ir mato savo istoriją, specialistas tvarko jam priskirtus vizitus, administratorius prižiūri katalogus ir suvestines.
 
-Sistema turi kelias papildomas galimybes. **Darbo krūvio paskirstymas** – registruojantis galima rinktis „bet kuris laisvas specialistas“, tada serveris toje pačioje transakcijoje priskiria pasirinktu laiku laisvą ir mažiausiai apkrautą specialistą; **priminimai prieš vizitą** el. paštu per `node-cron` planuoklį, **saugumo priemonių atitiktis** OWASP ASVS 4.0 ir Top 10 aprašyta `docs/SAUGUMAS.md`, **paslaugų katalogo valdymas** administratoriaus zonoje (kainos, trukmės, aprašai, aktyvumas; esami vizitai saugo savo kainą), **pritaikymas mobiliesiems įrenginiams**.
+Sistema turi kelias papildomas galimybes.
+**Darbo krūvio paskirstymas** – registruojantis galima rinktis „bet kuris laisvas specialistas“, tada serveris toje pačioje transakcijoje priskiria pasirinktu laiku laisvą ir mažiausiai apkrautą specialistą; **priminimai prieš vizitą** el. paštu per `node-cron` planuoklį, **saugumo priemonių atitiktis** OWASP ASVS 4.0 ir Top 10 aprašyta `docs/SAUGUMAS.md`, **paslaugų katalogo valdymas** administratoriaus zonoje (kainos, trukmės, aprašai, aktyvumas; esami vizitai saugo savo kainą), **pritaikymas mobiliesiems įrenginiams**.
 
 ## Priemonės ir katalogai
 
