@@ -1,0 +1,181 @@
+RehaBook automatinės patikros 2026-11-27 | Node v24.14.1 | npm 11.11.0
+PostgreSQL 16 | Vite 7.3.7 | ESLint 10.13.0 | Vitest 4.1.12
+
+Patikros paleistos asmeniniame kompiuteryje (Windows 11). Pirmą kartą paleidus npm audit pakete server, gautas
+pranešimas apie priklausomybę effect (GHSA-7589-6fvf-x4pw, žr. 2026-11-27-priklausomybes-effect.txt). Lauke
+overrides nurodžius effect ^3.22.1, serverio API testai ir npm audit (server) paleisti pakartotinai – žemiau
+pateikta jų išvestis po atnaujinimo. Kitos patikros nuo šio pakeitimo nepriklauso ir pakartotinai nevykdytos.
+
+== npm run lint (eslint .)
+(pranešimų nėra – 0 klaidų, 0 įspėjimų)
+
+== node --test --test-reporter=spec tests/*.test.js
+✔ administratoriaus sąrašas išsaugo ir įrašus po pirmojo šimto (0.8623ms)
+✔ ankstesnės sesijos pavėluoti duomenys nerodomi naujai paskyrai (0.1345ms)
+✔ kalendorinės datos: keliamieji metai ir neegzistuojančios datos (1.6944ms)
+✔ laiko normalizavimas neleidžia apeiti konflikto su 9:00 ir 09:00 (0.1504ms)
+✔ Lietuvos data ties UTC dienos riba (10.5931ms)
+✔ praeitis ir darbo dienos ribos tikrinamos pagal visą paslaugos trukmę (0.6937ms)
+✔ intervalai persidengia, tačiau gretimi vizitai leidžiami (0.1363ms)
+✔ laisvi laikai neapima užimtos trukmės ir grąžina atšauktą laiką (4.9853ms)
+✔ savaitės ribos skaičiuojamos nuo pirmadienio iki sekmadienio (0.1873ms)
+✔ darbo krūvis skaičiuojamas minutėmis be atšauktų vizitų (0.0915ms)
+✔ automatinis priskyrimas parenka laisvą ir mažiausiai apkrautą specialistą (0.2024ms)
+✔ laisvų laikų sąjunga apima laiką, kai laisvas bent vienas specialistas (8.2535ms)
+✔ galutinės būsenos negrąžinamos į aktyvią rezervaciją (0.1072ms)
+✔ ilgo vizito PDF kuriamas su įterptu Unicode šriftu ir keliais puslapiais (715.2697ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 809.6896
+
+== npx vitest run --reporter=tree
+ ✓ src/features/booking/BookingPage.test.jsx (6 tests) 581ms
+   ✓ patvirtinimas rodomas tik gavus API rezervaciją ir pakartotinis pateikimas blokuojamas 187ms
+   ✓ 409 konfliktas grąžina į laiko parinkimą ir atnaujina užimtumą 94ms
+   ✓ neprisijungęs pacientas nukreipiamas prisijungti, pasirinkimai išlieka 34ms
+   ✓ „bet kuris laisvas specialistas“ siunčiamas be specialistId ir rodo priskirtą specialistą 45ms
+   ✓ nepavykus patikrinti laisvų laikų, rezervacija nesiunčiama 50ms
+   ✓ užimti ir su savais vizitais persidengiantys laikai rodomi pritemdyti ir nepasirenkami 170ms
+ ✓ src/features/auth/SpecialistAuth.test.jsx (2 tests) 123ms
+   ✓ specialistas prisijungia el. paštu ir slaptažodžiu; licencijos lauko formoje nėra 95ms
+   ✓ neteisingų prisijungimo duomenų klaida rodoma formoje, sesija nesukuriama 27ms
+ ✓ src/pages/admin/AdminPanel.test.jsx (3 tests) 492ms
+   ✓ administratorius užregistruoja specialistą: licencijos numeris neprivalomas, bet jį galima įrašyti iš karto  322ms
+   ✓ redaguojant specialistą licencijos numerį galima įrašyti, pakeisti arba ištrinti 107ms
+   ✓ administratorius užregistruoja pacientą; pradinį slaptažodį priskiria forma 63ms
+ Test Files  3 passed (3)
+      Tests  11 passed (11)
+
+== npm run build (vite build)
+vite v7.3.7 building client environment for production...
+✓ 3702 modules transformed.
+dist/index.html                                0.77 kB │ gzip:   0.43 kB
+dist/assets/DejaVuSans-uCh15Ap1.ttf          759.72 kB
+dist/assets/index-C_d0OtF9.css                 5.61 kB │ gzip:   1.89 kB
+dist/assets/vendor-calendar-D6_OiQf5.css      14.36 kB │ gzip:   2.72 kB
+dist/assets/plus-Cvsnoznc.js                   0.15 kB │ gzip:   0.15 kB
+dist/assets/save-Bxnu0jlw.js                   0.51 kB │ gzip:   0.30 kB
+dist/assets/StatCard-DtDzkzcw.js               0.63 kB │ gzip:   0.38 kB
+dist/assets/constants-BCRht39t.js              1.07 kB │ gzip:   0.71 kB
+dist/assets/PatientDashboard-jaR4BkBL.js      10.02 kB │ gzip:   3.77 kB
+dist/assets/SpecialistDashboard-DoNgNCuP.js   22.37 kB │ gzip:   6.54 kB
+dist/assets/AdminPanel-DVs5szMD.js            27.14 kB │ gzip:   6.40 kB
+dist/assets/index-DMRi_PkS.js                 72.14 kB │ gzip:  20.40 kB
+dist/assets/vendor-forms-BDuMczVU.js         122.22 kB │ gzip:  37.41 kB
+dist/assets/vendor-react-DAEq7_k7.js         188.77 kB │ gzip:  62.34 kB
+dist/assets/vendor-calendar-CDt_jHOx.js      204.76 kB │ gzip:  62.85 kB
+dist/assets/index.es-B34f8cDm.js             343.23 kB │ gzip:  93.02 kB
+dist/assets/vendor-charts-CeP_TNO1.js        398.41 kB │ gzip: 114.72 kB
+dist/assets/vendor-pdf-Bg-wQMX8.js           432.39 kB │ gzip: 144.54 kB
+✓ built in 7.97s
+
+== cd server && node --test --test-reporter=spec config-tests/*.test.js
+✔ server/.env įkeliamas ir paleidus iš kito katalogo (211.7806ms)
+✔ proceso DATABASE_URL turi pirmenybę prieš vietinį .env (128.1749ms)
+✔ Docker arba CI gali veikti su proceso aplinka be .env failo (106.3919ms)
+✔ trūkstamas arba tuščias DATABASE_URL stabdo paleidimą su instrukcija (139.1062ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 662.8061
+
+== cd server && npx vitest run --reporter=tree --silent (PostgreSQL 16, bazė rehabook_test, connection_limit=5)
+ ✓ tests/account-integrity.test.js (9 tests) 3067ms
+   ✓ Paskyrų vientisumas (9)
+     ✓ atkūrimo raktas saugomas maišos forma, panaudojamas vieną kartą ir nutraukia seną sesiją  847ms
+     ✓ negaliojantis ir pasibaigęs atkūrimo raktas atmetamas 214ms
+     ✓ atkūrimo atsakas neatskleidžia, ar paskyra egzistuoja; sėkmingos užklausos taip pat ribojamos 101ms
+     ✓ specialistas prisijungia el. paštu ir slaptažodžiu; licencijos numerio nereikia  393ms
+     ✓ administratorius užregistruoja specialistą be licencijos arba iš karto su ja; įrašyta licencija lieka unikali  605ms
+     ✓ specialisto slaptažodžiui pakeisti būtinas dabartinis slaptažodis, licencijos nereikia; grąžinama nauja sesija  446ms
+     ✓ specialistas gali atkurti slaptažodį; paciento tipas jo rakto nepriima 220ms
+     ✓ pašalintos paskyros JWT nebegalioja, viešas katalogas neatskleidžia prisijungimo laukų 223ms
+     ✓ bcrypt ribą viršijantis Unicode slaptažodis atmetamas, neužkerpant įvesties 4ms
+ ✓ tests/booking-integrity.test.js (10 tests) 683ms
+   ✓ Rezervacijų vientisumas (10)
+     ✓ atšaukus vizitą tas pats laikas gali būti rezervuojamas iš naujo 37ms
+     ✓ blokuojamas dalinis persidengimas, gretimas intervalas leidžiamas 24ms
+     ✓ pacientas negali turėti persidengiančių vizitų pas skirtingus specialistus 10ms
+     ✓ kainos, trukmės, būsenos ir medicininių laukų klastojimas atmetamas 14ms
+     ✓ atmetamos neegzistuojančios, praeities datos ir netinkami laikai 13ms
+     ✓ neaktyvus arba pašalintas specialistas negali gauti naujų rezervacijų 10ms
+     ✓ laikų lentelė: užimti laikai visiems, paciento persidengiantys – tik su jo token 215ms
+     ✓ laisvų laikų API atsižvelgia į visą trukmę ir neatiduoda pacientų duomenų 26ms
+     ✓ lygiagrečios to paties intervalo užklausos sukuria vieną vizitą 16ms
+     ✓ neleidžiama iš naujo aktyvuoti įvykusio vizito arba pakeisti būseną į neegzistuojančią 26ms
+ ✓ tests/services.test.js (6 tests) 320ms
+   ✓ Paslaugų administravimas (6)
+     ✓ administratorius sukuria paslaugą; ji matoma viešame ir administravimo sąrašuose 12ms
+     ✓ pacientas ir neprisijungęs lankytojas paslaugų keisti negali 12ms
+     ✓ atmetama netinkama įvestis ir pasikartojantis pavadinimas 23ms
+     ✓ redagavus kainą esamas vizitas išsaugo senąją, nauja rezervacija gauna naująją 31ms
+     ✓ išjungta paslauga dingsta iš viešo sąrašo, laisvų laikų ir rezervacijų 23ms
+     ✓ paslauga su vizitais nešalinama, be vizitų — pašalinama 18ms
+ ✓ tests/auto-assign.test.js (5 tests) 411ms
+   ✓ Automatinis specialisto priskyrimas pagal darbo krūvį (5)
+     ✓ be specialistId parenkamas laisvas ir mažiausiai apkrautas specialistas 36ms
+     ✓ mažesnį dienos krūvį turintis specialistas gauna naują vizitą 21ms
+     ✓ kai pasirinktu laiku laisvų specialistų nėra -> 409 22ms
+     ✓ laisvų laikų API be specialistId grąžina laikus, kai laisvas bent vienas 29ms
+     ✓ neprieinamas specialistas nekandidatuoja į automatinį priskyrimą 17ms
+ ✓ tests/reminders.test.js (8 tests) 586ms
+   ✓ Priminimai prieš vizitą (8)
+     ✓ toDateString grąžina YYYY-MM-DD; tomorrowDateString — rytojų 11ms
+     ✓ išsiunčia priminimus rytojaus vizitams ir pažymi reminderSentAt 219ms
+     ✓ pakartotinis paleidimas tų pačių vizitų nebeprimena (idempotentiška) 89ms
+     ✓ atšauktiems/įvykusiems ir kitų dienų vizitams priminimai nesiunčiami 258ms
+     ✓ neteisinga data atmetama 1ms
+     ✓ netinkama REMINDER_CRON išraiška -> planuoklis nepaleidžiamas 1ms
+     ✓ REMINDERS_ENABLED=false -> planuoklis nepaleidžiamas 0ms
+     ✓ galiojanti išraiška -> užduotis sukuriama ir ją galima sustabdyti 3ms
+ ✓ tests/auth.test.js (7 tests) 584ms
+   ✓ Auth — registracija ir prisijungimas (5)
+     ✓ registracija sukuria pacientą su hash`intu slaptažodžiu ir grąžina JWT 110ms
+     ✓ prisijungimas su teisingais kredencialais grąžina JWT 85ms
+     ✓ neteisingas slaptažodis -> 401 95ms
+     ✓ nežinomas el. paštas -> 401 3ms
+     ✓ admin prisijungimas su .env kredencialais grąžina admin token`ą 2ms
+   ✓ Auth — paskyros užrakinimas (5 nesėkmingi bandymai -> 423) (1)
+     ✓ po 5 nesėkmingų bandymų paskyra užrakinama 269ms
+   ✓ Auth — rate limiting (-> 429) (1)
+     ✓ per daug nesėkmingų auth užklausų grąžina 429 14ms
+ ✓ tests/visits.test.js (4 tests) 257ms
+   ✓ Vizitai (4)
+     ✓ pacientas sukuria vizitą -> 201 22ms
+     ✓ dvigubas rezervavimas (tas pats specialistas/data/laikas) -> 409 16ms
+     ✓ pacientas atšaukia savo vizitą su priežastimi 13ms
+     ✓ atšaukimas be priežasties -> 400 9ms
+ ✓ tests/static-client.test.js (2 tests) 41ms
+   ✓ Surinkta sąsaja (2)
+     ✓ aptarnauja index.html, assets ir SPA kelius, o /api 404 lieka JSON 36ms
+     ✓ be dist katalogo šakninis kelias grąžina JSON 404 3ms
+ ✓ tests/rbac.test.js (4 tests) 422ms
+   ✓ RBAC ir resursų nuosavybė (4)
+     ✓ be token`o -> 401 14ms
+     ✓ pacientas mato tik savo vizitus; svetimas -> 403  307ms
+     ✓ pacientas negali pasiekti admin endpoint`o GET /visits -> 403 95ms
+     ✓ neteisingas token`as -> 401 2ms
+ ✓ tests/validation.test.js (4 tests) 78ms
+   ✓ Validacija (registracija) (4)
+     ✓ blogas el. pašto formatas -> 400 22ms
+     ✓ per trumpas slaptažodis (<8) -> 400 4ms
+     ✓ trūkstami privalomi laukai -> 400 2ms
+     ✓ blogas el. paštas prisijungiant -> 400 2ms
+ Test Files  10 passed (10)
+      Tests  59 passed (59)
+
+== npm audit (šaknis)
+found 0 vulnerabilities
+== npm audit (server)
+found 0 vulnerabilities
+
+Iš viso: 14 + 11 + 4 + 59 = 88 automatiniai testai, visi praėjo.

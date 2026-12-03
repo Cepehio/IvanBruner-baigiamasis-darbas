@@ -1,0 +1,45 @@
+RehaBook patikra 2026-11-22 | Node v22.23.4 | npm 10.9.9 | PostgreSQL 16.15 | Vite 7.3.7 | ESLint 10.13.0 | Vitest 4.1.12 | Chromium 153
+
+Pakeitimas: keičiant specialisto slaptažodį licencijos numerio nebereikia – pakanka dabartinio slaptažodžio.
+Licencijos numeris lieka tik profilio duomuo: jis neprivalomas, rodomas specialisto profilyje ir
+administratoriaus sąraše, įrašomas arba keičiamas administratoriaus formoje „Redaguoti“; nei prisijungiant,
+nei registruojant specialistą, nei keičiant slaptažodį jis nenaudojamas. Duomenų bazės schema nekeista
+(migracijos tos pačios penkios).
+
+== npm run lint (ESLint 10)        0 klaidų, 0 įspėjimų
+== npm test (šaknis)               node:test 14/14, vitest 11/11 (3 failai)
+== server: npm run test:config     4/4
+== server: npm test (Supertest, PostgreSQL 16, rehabook_test, connection_limit=5)
+   Test Files 10 passed (10), Tests 59 passed (59)
+   account-integrity 9, auth 7, auto-assign 5, booking-integrity 10, rbac 4, reminders 8, services 6,
+   static-client 2, validation 4, visits 4
+   Pakeistas testas:
+     ✓ specialisto slaptažodžiui pakeisti būtinas dabartinis slaptažodis, licencijos nereikia; grąžinama nauja sesija
+       (neteisingas dabartinis slaptažodis su teisinga licencija – 403; teisingas slaptažodis be licencijos – 200;
+       ankstesnis žetonas – 401, naujas – 200; užklausoje atsiųsta bet kokia licencija nebetikrinama – 200)
+   Pastaba: kaip ir 2026-11-07 bei 2026-11-17, patikros aplinkoje testai vykdyti su Prisma „client“ varikliu
+   ir @prisma/adapter-pg (projekto konfigūracija nekeista); migracijos pritaikytos SQL failais.
+== npm run build (Vite 7)          sėkmingas; index 72,14 kB, SpecialistDashboard 22,37 kB, AdminPanel 27,13 kB,
+                                   vendor-react 188,77 kB, vendor-forms 122,22 kB
+== OpenAPI (/api/docs.json)        24 keliai, 31 operacija; /auth/specialist/change-password required:
+                                   currentPassword, newPassword (lauko license nebėra)
+
+== Chromium 153 (headless, 1366×900), surinkta sąsaja per API serverį (prievadas 4555), šviežia bazė
+   (5 migracijos, npm run seed): 27 iš 27 patikrų pavyko
+   1.  Specialisto prisijungimo formoje tik „El. paštas“ ir „Slaptažodis“; skirtuke „Registruotis“ licencija
+       neminima; neteisingas slaptažodis – „Neteisingas el. paštas arba slaptažodis.“; ruta@rehabook.lt
+       prisijungia be licencijos.
+   2.  Specialistė su įrašyta licencija: profilyje LT-KIN-2012-0847; slaptažodžio formoje tik laukai
+       „Dabartinis slaptažodis“, „Naujas slaptažodis“, „Pakartokite“ (licencijos lauko ir žymės nėra);
+       neteisingas dabartinis slaptažodis – 403 „Neteisingas dabartinis slaptažodis.“; teisingas – „Pakeista!“,
+       užklausoje licencijos nėra (slaptažodis po patikros grąžintas į demonstracinį).
+   3.  Administratorius: formoje „Naujas specialistas“ licencijos lauko nėra; POST /api/specialists 201 be
+       license; naujas įrašas sąraše rodomas be licencijos.
+   4.  Naujas specialistas prisijungia pradiniu slaptažodžiu; profilyje „Licencija –“; slaptažodis keičiamas
+       tik su dabartiniu slaptažodžiu (neteisingas – 403).
+   5.  Administratorius redaguodamas mato neprivalomą lauką „Licencijos nr.“; jau naudojamas numeris – 409;
+       naujas numeris įrašomas ir rodomas sąraše.
+   6.  Administratoriaus forma „Naujas pacientas“: POST /api/patients 201.
+   7.  Įrašius licenciją ji rodoma specialisto profilyje, bet slaptažodžio formoje jos vis tiek neprašoma;
+       slaptažodis pakeičiamas ir prisijungiama nauju slaptažodžiu.
+   Naršyklės konsolėje klaidų nėra (išskyrus tyčinių neigiamų bandymų 401/403/409 atsakus).

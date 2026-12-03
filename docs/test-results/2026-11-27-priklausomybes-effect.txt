@@ -1,0 +1,23 @@
+RehaBook pakartotinė patikra 2026-11-27 | Node v22.23.4 | npm 10.9.9 | PostgreSQL 16.15 | Vite 7.3.7 | ESLint 10.13.0 | Vitest 4.1.12
+
+Priežastis: naujas npm audit pranešimas server pakete (effect <=3.22.0, GHSA-7589-6fvf-x4pw, „high“). Paketą effect 3.21.0
+diegia tik Prisma CLI (prisma -> @prisma/config -> effect), todėl npm pranešimą priskyrė trims grandinės paketams.
+Sprendimas: server/package.json lauke overrides nurodyta effect ^3.22.1; package-lock.json pasikeitė tik effect įrašas
+(3.21.0 -> 3.22.5). npm siūlytas „npm audit fix --force“ (prisma 6.12.0) netaikytas, nes tai ankstesnė Prisma versija.
+
+== npm ci švariame kataloge
+šaknis: added 321 packages, found 0 vulnerabilities (be „deprecated“ įspėjimų)
+server: added 257 packages, found 0 vulnerabilities (be „deprecated“ įspėjimų)
+== npm audit (šaknis)              found 0 vulnerabilities
+== npm audit (server)              found 0 vulnerabilities
+== server: npx prisma validate     The schema at prisma/schema.prisma is valid
+== server: npx prisma generate     sėkmingas
+== npm run lint (ESLint 10)        0 klaidų, 0 įspėjimų
+== npm test (šaknis)               node:test 14/14, vitest 11/11
+== server: npm run test:config     4/4
+== server: npm test (Supertest, PostgreSQL 16, rehabook_test, connection_limit=5)
+   Test Files 10 passed (10), Tests 59 passed (59)
+   Pastaba: patikros aplinkoje Prisma variklio parsisiuntimas neprieinamas, todėl testai vykdyti su Prisma „client“
+   varikliu ir @prisma/adapter-pg, o prisma migrate deploy nevykdyta (5 migracijos pritaikytos SQL failais);
+   projekto konfigūracija nekeista. Komandą prisma migrate deploy po atnaujinimo reikia patikrinti diegimo aplinkoje.
+== npm run build (Vite 7)          sėkmingas; index 72,14 kB
