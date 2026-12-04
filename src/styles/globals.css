@@ -331,6 +331,11 @@ html {
   .rb-list-info {
     min-width: 55%;
   }
+  /* Paciento vizito veiksmo mygtukas (PDF, atsaukimas) telefone uzima visa eilutes ploti */
+  .rb-visit-action {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
   .rb-topbar {
     padding: 12px 16px !important;
   }
