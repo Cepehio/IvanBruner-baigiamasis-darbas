@@ -20,6 +20,23 @@ import { BookingPage } from '@/features/booking';
 import { LT_MONTHS } from '@/utils/constants';
 import { generateVisitPdf } from '@/utils/pdf';
 
+// Vizito eilutes veiksmu mygtukai: su uzrasu (ne vien piktograma) ir bent 44 px aukscio,
+// kad butu aiskus ir patogus paspausti tiek kompiuteryje, tiek telefone.
+const rowAction = { minHeight: 44, flexShrink: 0, whiteSpace: 'nowrap' };
+const pdfAction = {
+  ...rowAction,
+  background: theme.c.sagePl,
+  color: theme.c.sageDk,
+  border: `1.5px solid ${theme.c.sage}`,
+};
+// Teksto spalva tamsesne uz theme.c.err, kad uzrasas baltame fone butu gerai iskaitomas.
+const cancelAction = {
+  ...rowAction,
+  background: 'white',
+  color: '#a03030',
+  border: `1.5px solid ${theme.c.err}`,
+};
+
 function PatientDashboard({
   patient,
   visits,
@@ -307,52 +324,34 @@ function PatientDashboard({
                     €{v.price}
                   </span>
                   {v.status === 'įvykęs' && (
-                    <button
+                    <Btn
+                      variant="secondary"
+                      className="rb-visit-action"
+                      icon={<Download size={16} />}
                       onClick={() =>
                         generateVisitPdf(v, sp?.name).catch((error) =>
                           window.alert(error.message || 'Nepavyko parengti PDF.')
                         )
                       }
-                      style={{
-                        width: 32,
-                        height: 32,
-                        borderRadius: theme.r.sm,
-                        background: theme.c.sage + '18',
-                        border: 'none',
-                        color: theme.c.sage,
-                        cursor: 'pointer',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                      }}
-                      title="Atsisiųsti PDF"
+                      style={pdfAction}
                     >
-                      <Download size={16} />
-                    </button>
+                      Atsisiųsti PDF
+                    </Btn>
                   )}
                   {canCancel && (
-                    <button
+                    <Btn
+                      variant="secondary"
+                      className="rb-visit-action"
+                      icon={<XCircle size={16} />}
                       onClick={() => {
                         setCancelModal(v);
                         setCancelReason('');
                         setCancelError('');
                       }}
-                      style={{
-                        width: 32,
-                        height: 32,
-                        borderRadius: theme.r.sm,
-                        background: theme.c.err + '12',
-                        border: 'none',
-                        color: theme.c.err,
-                        cursor: 'pointer',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                      }}
-                      title="Atšaukti vizitą"
+                      style={cancelAction}
                     >
-                      <XCircle size={16} />
-                    </button>
+                      Atšaukti
+                    </Btn>
                   )}
                 </Card>
               );
