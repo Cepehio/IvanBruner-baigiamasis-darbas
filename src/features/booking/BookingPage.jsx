@@ -319,6 +319,11 @@ export default function BookingPage({ preSelSvc, specialists, embedded, onBooked
                     <span>
                       <strong>{s.name}</strong>
                       <small style={{ display: 'block', marginTop: 5 }}>{s.title}</small>
+                      {Array.isArray(s.specialties) && s.specialties.length > 0 && (
+                        <small style={{ display: 'block', marginTop: 3 }}>
+                          Specializacija: {s.specialties.join(', ')}
+                        </small>
+                      )}
                     </span>
                   </button>
                 ))}
